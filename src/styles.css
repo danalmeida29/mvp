@@ -1,0 +1,170 @@
+/* =============================================================================
+   styles.css — TODO O VISUAL DO SISTEMA (um único arquivo)
+   Sumário (procure pelo título):
+     1. BASE E BOTÕES        5. TELAS COZINHA / BEBIDAS / RETIRADA (.setor, .retirada)
+     2. PAINEL ADM (.painel) 6. TELA DA TV             (.tv)
+     3. NOVA COMANDA         7. IMPRESSÃO              (@media print)
+     4. CARTÕES DE COMANDA
+   Cores principais ficam em :root (mude aqui para trocar a identidade visual).
+   ============================================================================= */
+
+/* ---------- 1. BASE E BOTÕES ---------- */
+:root { --azul: #1f4e78; --verde: #1e8e3e; --laranja: #e8710a; --vermelho: #c5221f; --cinza: #757575; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: Arial, sans-serif; color: #202124; }
+button { cursor: pointer; border: 0; border-radius: 6px; padding: 10px 14px; font-size: 15px; font-weight: bold; color: #fff; background: var(--azul); }
+button:disabled { opacity: .5; cursor: default; }
+button.verde { background: var(--verde); }
+button.laranja { background: var(--laranja); }
+button.cinza { background: var(--cinza); }
+button.vermelho { background: var(--vermelho); }
+button.mini { padding: 5px 10px; font-size: 13px; }
+button.grande { padding: 14px; font-size: 18px; width: 100%; }
+input, select { padding: 10px; font-size: 16px; border: 1px solid #bbb; border-radius: 6px; width: 100%; background: #fff; }
+.vazio { color: #777; font-style: italic; }
+.dir { text-align: right; }
+#msg { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--vermelho); color: #fff; padding: 10px 18px; border-radius: 8px; max-width: 90%; z-index: 50; }
+.selo { margin-left: 8px; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: bold; color: #fff; background: var(--cinza); }
+.selo.reserva { background: #7b1fa2; } .selo.viagem { background: var(--laranja); } .selo.local { background: var(--azul); }
+
+/* ---------- 2. PAINEL ADM ---------- */
+.painel { min-height: 100%; background: #fafafa; }
+.painel header { background: var(--azul); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.painel header h1 { margin: 0; font-size: 20px; }
+.painel header .links a { color: #fff; margin-left: 16px; }
+.abas { display: flex; gap: 6px; padding: 10px 20px 0; background: #e8eef4; }
+.abas button { background: #c9d6e2; color: #1f4e78; border-radius: 8px 8px 0 0; }
+.abas button.ativa { background: #fff; }
+.painel main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+.painel h2 { margin: 26px 0 8px; font-size: 18px; }
+.form-produto { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 14px; display: grid; grid-template-columns: 2fr 1fr 1fr auto auto; gap: 10px; align-items: center; }
+.tabela { width: 100%; background: #fff; border-collapse: collapse; border: 1px solid #ddd; }
+.tabela td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+.botao-link { background: var(--verde); color: #fff; padding: 12px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; text-align: center; }
+.em-massa { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+.em-massa-botoes { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.botao-link.azul { background: var(--azul); cursor: pointer; }
+.sucesso { color: var(--verde); font-weight: bold; }
+.zona-teste { margin-top: 40px; border: 2px dashed var(--vermelho); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.resumo-caixas { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.resumo-caixas div { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px; }
+.resumo-caixas small { display: block; color: #666; }
+.resumo-caixas b { font-size: 26px; }
+
+/* ---------- 3. NOVA COMANDA ---------- */
+.nova { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+.nova-produtos, .nova-comanda { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 14px; }
+.nova-comanda { display: flex; flex-direction: column; gap: 10px; position: sticky; top: 8px; }
+.nova-comanda h3, .nova-produtos h3 { margin: 6px 0; }
+.grade-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.produto { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; min-height: 64px; background: #e8f0fe; color: #1f3a5f; border: 1px solid #b6c9ee; }
+.produto.bar { background: #fff3e0; color: #7a4100; border-color: #f2c999; }
+.produto small { font-weight: normal; }
+.tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tipo { background: #e0e0e0; color: #333; padding: 12px 6px; font-size: 14px; }
+.tipo.ativo.reserva { background: #7b1fa2; color: #fff; }
+.tipo.ativo.viagem { background: var(--laranja); color: #fff; }
+.tipo.ativo.local { background: var(--azul); color: #fff; }
+.linhas { display: flex; flex-direction: column; gap: 8px; max-height: 40vh; overflow: auto; }
+.linha-comanda { border: 1px solid #ddd; border-radius: 8px; padding: 8px; background: #fafafa; }
+.l1 { display: flex; gap: 8px; align-items: center; }
+.l1 b { flex: 1; } .l2 { display: flex; gap: 8px; margin-top: 6px; align-items: center; }
+.l2 input { padding: 6px 8px; font-size: 14px; }
+.qtd-ctrl { display: flex; align-items: center; gap: 8px; }
+.qtd-ctrl b { min-width: 22px; text-align: center; font-size: 18px; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.check input { width: auto; }
+.total-grande { font-size: 24px; font-weight: bold; text-align: right; }
+
+/* ---------- 4. CARTÕES DE COMANDA ---------- */
+.lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+.card { background: #fff; border: 1px solid #ddd; border-left: 6px solid var(--laranja); border-radius: 8px; padding: 12px; }
+.card.reserva { border-left-color: #7b1fa2; background: #f8f0fb; }
+.card.pronto { border-left-color: var(--verde); background: #e6f4ea; }
+.card.retirado, .card.cancelada { border-left-color: #999; opacity: .7; }
+.card .num { font-size: 12px; color: #555; }
+.card .nome { font-size: 20px; font-weight: bold; margin: 2px 0 6px; }
+.itens-card { list-style: none; margin: 0 0 6px; padding: 0; }
+.itens-card li { padding: 3px 0; border-bottom: 1px dotted #ccc; display: flex; gap: 6px; align-items: baseline; }
+.itens-card li.ok { color: #1e8e3e; }
+.itens-card .preco { margin-left: auto; white-space: nowrap; }
+.setor-tag { font-size: 10px; background: #eee; border-radius: 6px; padding: 1px 5px; color: #555; }
+.obs { color: #b06000; font-size: 14px; margin: 4px 0; }
+.progresso { font-size: 13px; color: #555; }
+.linha-total { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 8px 0; }
+.linha-total select { width: auto; padding: 6px; font-size: 14px; }
+.acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.acoes button { padding: 8px 10px; font-size: 14px; }
+
+/* ---------- 5. TELA DA COZINHA / BAR ---------- */
+.setor, .retirada { min-height: 100%; background: #14202e; color: #fff; }
+.setor header, .retirada header { background: var(--azul); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.setor header h1, .retirada header h1 { margin: 0; font-size: 24px; }
+.setor main, .retirada main { padding: 16px; }
+.retirada h2 { margin: 28px 0 10px; }
+.setor .vazio, .retirada .vazio { color: #9fb3c8; font-size: 20px; }
+.grade-setor { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+.cartao-setor { background: #fff; color: #202124; border-radius: 10px; padding: 14px; border-top: 8px solid var(--azul); }
+.cartao-setor.tipo-viagem { border-top-color: var(--laranja); }
+.cartao-setor .topo { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.cartao-setor .numero { font-size: 22px; font-weight: bold; }
+.cartao-setor .cli { font-size: 22px; flex: 1; font-weight: bold; }
+.cartao-setor .hora { color: #666; font-size: 13px; margin-bottom: 8px; }
+.linha-item { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid #eee; font-size: 20px; }
+.linha-item .qtd { font-weight: bold; min-width: 40px; }
+.linha-item .desc { flex: 1; }
+.linha-item em { color: #b06000; font-size: 16px; }
+.linha-item.pronto .desc { text-decoration: line-through; color: #888; }
+.linha-item button { padding: 12px 16px; font-size: 16px; }
+.linha-item.pequeno { font-size: 17px; padding: 6px 0; }
+.retirada .acoes { margin-top: 10px; }
+.retirada .acoes .grande { width: auto; flex: 1; }
+.espera { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
+.espera-item { background: #233447; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.espera-item span { color: #9fb3c8; font-size: 14px; }
+.outro-setor { margin-top: 8px; font-size: 13px; color: #555; background: #f1f3f4; padding: 6px 8px; border-radius: 6px; }
+
+/* ---------- 6. TELA DA TV ---------- */
+.tv { height: 100%; background: #0d1b2a; color: #fff; display: flex; flex-direction: column; overflow: hidden; }
+.tv header { padding: 1.2vh 3vw; background: var(--azul); font-size: 3.5vh; font-weight: bold; display: flex; justify-content: space-between; }
+.tv .colunas { flex: 1; display: grid; grid-template-columns: 2fr 1fr; gap: 2vw; padding: 2vh 3vw; min-height: 0; }
+.tv .col h2 { margin: 0 0 1.5vh; font-size: 4vh; }
+.tv .prontos h2 { color: #81c995; }
+.tv .preparo h2 { color: #fdd663; }
+.tv .item { border-radius: 1.5vh; padding: 1.5vh 2vw; margin-bottom: 1.5vh; }
+.tv .prontos .item { background: var(--verde); font-size: 7vh; font-weight: bold; display: flex; gap: 2vw; align-items: center; }
+.tv .prontos .item small { font-size: 4vh; background: rgba(0,0,0,.25); border-radius: 1vh; padding: .3vh 1.2vw; }
+.tv .preparo .item { background: #233447; font-size: 4vh; }
+.tv .vazio { opacity: .5; font-size: 3.5vh; font-style: normal; color: #fff; }
+.chamada { position: fixed; inset: 0; background: var(--verde); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 10; animation: pisca 1s infinite; }
+.chamada .t1 { font-size: 6vh; margin-bottom: 2vh; }
+.chamada .nome { font-size: 16vh; font-weight: bold; padding: 0 3vw; }
+.chamada .t2 { font-size: 5vh; margin-top: 3vh; }
+@keyframes pisca { 50% { background: #34a853; } }
+.ativar { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 20; display: flex; align-items: center; justify-content: center; font-size: 5vh; text-align: center; cursor: pointer; padding: 5vw; }
+
+/* ---------- 7. IMPRESSÃO DA COMANDA ---------- */
+.modal-fundo { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 40; display: flex; align-items: center; justify-content: center; padding: 10px; }
+.modal { background: #fff; border-radius: 10px; padding: 16px; max-height: 95vh; overflow: auto; }
+.modal-botoes { display: flex; gap: 8px; margin-top: 12px; justify-content: center; }
+.area-impressao { width: 80mm; max-width: 100%; margin: 0 auto; font-family: 'Courier New', monospace; font-size: 13px; color: #000; }
+.c-titulo { text-align: center; font-size: 18px; font-weight: bold; }
+.c-centro { text-align: center; }
+.c-item { display: flex; justify-content: space-between; gap: 8px; }
+.c-total { font-weight: bold; font-size: 15px; }
+.c-rodape { margin-top: 10px; }
+.area-impressao hr { border: 0; border-top: 1px dashed #000; margin: 6px 0; }
+
+@media print {
+  body * { visibility: hidden; }
+  .area-impressao, .area-impressao * { visibility: visible; }
+  .area-impressao { position: absolute; left: 0; top: 0; width: 80mm; }
+  @page { margin: 4mm; }
+}
+
+@media (max-width: 800px) {
+  .nova { grid-template-columns: 1fr; }
+  .nova-comanda { position: static; }
+  .form-produto { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,38 @@
+SISTEMA DE ALMOÇO / COMANDAS (Node.js + React + SQLite)
+=======================================================
+Documentação técnica completa: DOCUMENTACAO.md
+
+INSTALAR (primeira vez)
+  - Instale o Node.js LTS (versão 22 ou mais nova): https://nodejs.org
+
+INICIAR
+  Dois cliques em iniciar.bat    OU, no terminal do VS Code:
+      npm install
+      npm run build
+      npm start
+
+TELAS
+  Painel ADM : http://localhost:5000          (comandas, produtos, relatório)
+  Cozinha    : http://localhost:5000/cozinha
+  Bebidas    : http://localhost:5000/bebidas
+  Retirada   : http://localhost:5000/retirada   (pedidos prontos: chama o cliente e entrega)
+  TV         : http://SEU-IP:5000/tv          (o IP aparece na janela ao iniciar)
+  -> Cozinha, Bar e TV podem abrir em outros aparelhos da mesma rede.
+
+DIA A DIA
+  1. Aba Produtos: cadastre produtos, preço e setor (Cozinha ou Bebidas). Para editar muitos de
+     uma vez: "Baixar planilha", edite no Excel e "Importar planilha"
+     (o arquivo produtos-cidade-cafe.xlsx já traz o cardápio atual).
+  2. Aba Comandas: nome do cliente + tipo (Reserva / Viagem / Consumir no local),
+     toque nos produtos, ajuste quantidade e detalhe, escolha o pagamento e salve.
+  3. Reserva fica em espera; quando o cliente pedir, clique em "Preparar".
+  4. Cozinha e Bebidas marcam "Pronto" em cada item. Quando TUDO da comanda estiver pronto,
+     ela aparece na tela Retirada.
+  5. Na Retirada, clique em "Chamar cliente" (a TV toca e fala o nome) e depois em "Entregue"
+     (exige pagamento definido). Depois disso a comanda NÃO volta mais.
+  6. Aba Relatório: veja os totais do dia e baixe o Excel.
+
+Os dados NÃO são apagados no dia seguinte; a numeração das comandas recomeça em 001 a cada dia.
+Para limpar testes: aba Relatório > "Área de testes".
+BACKUP: copie o arquivo dados/almoco.db.
+FIREWALL: clique em "Permitir acesso" se o Windows perguntar (necessário para a TV).
